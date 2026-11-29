@@ -40,7 +40,7 @@ function formatSalary(job) {
 export default function Careers() {
   usePageTitle('Careers')
 
-  const careersMail = site.careersEmail || site.email || 'careers@theoreminstitute.com'
+  const careersMail = site.careersEmail || site.email || 'careers@theoremacademy.com'
 
   const [jobs, setJobs] = useState([])
   const [loading, setLoading] = useState(true)

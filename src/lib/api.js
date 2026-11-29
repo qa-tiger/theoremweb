@@ -239,13 +239,26 @@ export async function resetPasswordForEmail(email) {
     return { success: true }
   }
   const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-    redirectTo: `${window.location.origin}/login`,
+    redirectTo: `${window.location.origin}/reset-password`,
   })
   if (error) {
     if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
       throw new Error('Rate limit reached. Please wait a few moments before requesting another password reset email.')
     }
     throw new Error(error.message)
+  }
+  return { success: true }
+}
+
+export async function updateUserPassword(newPassword) {
+  if (isSupabaseConfigured() && supabase) {
+    const { data, error } = await supabase.auth.updateUser({
+      password: newPassword,
+    })
+    if (error) {
+      throw new Error(error.message)
+    }
+    return data
   }
   return { success: true }
 }
@@ -461,7 +474,7 @@ export function formatJobFromDb(row) {
     applicationDeadline: row.application_deadline
       ? new Date(row.application_deadline).toISOString().split('T')[0]
       : '',
-    hiringContactEmail: row.hiring_contact_email || 'careers@theoreminstitute.com',
+    hiringContactEmail: row.hiring_contact_email || 'careers@theoremacademy.com',
     overview: row.overview || '',
     responsibilities: normalizeList(row.responsibilities),
     requirements: normalizeList(row.requirements),

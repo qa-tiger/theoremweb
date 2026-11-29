@@ -7,7 +7,7 @@ const DEFAULT_DESC =
   'Premier institutional financial trading academy. Master Forex, Crypto, Equities, Indices, and Commodities with physical trading floors in Dubai and Mumbai, plus live online cohorts. Prepare for prop firm funded trading.'
 const DEFAULT_KEYWORDS =
   'institutional trading academy, forex trading course dubai, trading courses mumbai, smart money concepts, prop firm challenge training, crypto trading course, stock market academy, order flow trading, theorem academy'
-const SITE_URL = 'https://theoreminstitute.com'
+const SITE_URL = 'https://theoremacademy.com'
 const DEFAULT_IMAGE = `${SITE_URL}/logo-theorem.png`
 
 function setMetaTag(selector, attribute, value) {

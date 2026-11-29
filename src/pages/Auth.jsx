@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { usePageTitle } from '../components/sections'
 import { Segmented, Ticket } from '../components/ui'
@@ -77,7 +77,7 @@ function PasswordField({ id, label, value, onChange, autoComplete, minLength, ma
 
 export function Login() {
   usePageTitle('Log in')
-  const { signIn, resendVerification, resetPassword } = useAuth()
+  const { signIn, resendVerification } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', password: '' })
@@ -88,12 +88,6 @@ export function Login() {
   // Resend verification email state
   const [resendStatus, setResendStatus] = useState('') // '' | 'sending' | 'sent' | 'error'
   const [resendMsg, setResendMsg] = useState('')
-
-  // Forgot password state
-  const [showForgot, setShowForgot] = useState(false)
-  const [forgotEmail, setForgotEmail] = useState('')
-  const [forgotStatus, setForgotStatus] = useState('') // '' | 'sending' | 'sent'
-  const [forgotMsg, setForgotMsg] = useState('')
 
   async function submit(e) {
     e.preventDefault()
@@ -124,21 +118,6 @@ export function Login() {
     } catch (err) {
       setResendStatus('error')
       setResendMsg(err.message || 'Unable to resend verification link at this moment.')
-    }
-  }
-
-  async function handleForgotPassword(e) {
-    e.preventDefault()
-    if (!forgotEmail.trim()) return
-    setForgotStatus('sending')
-    setForgotMsg('')
-    try {
-      await resetPassword(forgotEmail)
-      setForgotStatus('sent')
-      setForgotMsg(`Password reset link sent to ${forgotEmail}. Please check your inbox.`)
-    } catch (err) {
-      setForgotStatus('error')
-      setForgotMsg(err.message || 'Failed to send password reset link.')
     }
   }
 
@@ -196,54 +175,13 @@ export function Login() {
           />
 
           <div className="flex items-center justify-between text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setShowForgot((prev) => !prev)
-                setForgotEmail(form.email)
-                setForgotStatus('')
-                setForgotMsg('')
-              }}
+            <Link
+              to="/forgot-password"
               className="link-line text-signal font-semibold"
             >
-              {showForgot ? 'Cancel password reset' : 'Forgot your password?'}
-            </button>
+              Forgot your password?
+            </Link>
           </div>
-
-          {/* Quick inline Password Reset form */}
-          {showForgot && (
-            <div className="rounded-xl border border-white/15 bg-black/50 p-3.5 space-y-2.5 text-xs">
-              <span className="block font-bold text-white">Reset Account Password</span>
-              <p className="text-[0.68rem] text-white/60">
-                Enter your email address and we will send a password reset link to your inbox.
-              </p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  placeholder="name@example.com"
-                  maxLength={100}
-                  className="field py-1.5 text-xs flex-1"
-                  value={forgotEmail}
-                  onChange={(e) => setForgotEmail(e.target.value)}
-                />
-                <button
-                  type="button"
-                  onClick={handleForgotPassword}
-                  disabled={forgotStatus === 'sending' || !forgotEmail.trim()}
-                  className="btn-brand py-1.5 px-3 text-xs font-bold shrink-0"
-                >
-                  {forgotStatus === 'sending' ? 'Sending…' : 'Send link'}
-                </button>
-              </div>
-              {forgotStatus === 'sent' && (
-                <p className="text-bull font-bold text-[0.7rem]">✓ {forgotMsg}</p>
-              )}
-              {forgotStatus === 'error' && (
-                <p className="text-bear font-medium text-[0.7rem]">{forgotMsg}</p>
-              )}
-            </div>
-          )}
 
           {errorCode !== 'email_not_confirmed' && <ErrorText>{error}</ErrorText>}
 
@@ -255,6 +193,222 @@ export function Login() {
             New here? <Link to="/register" className="link-line text-signal font-bold">Create an account</Link>
           </p>
         </form>
+      </div>
+    </AuthShell>
+  )
+}
+
+// ---------- Forgot Password ----------
+
+export function ForgotPassword() {
+  usePageTitle('Forgot Password')
+  const { resetPassword } = useAuth()
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [sent, setSent] = useState(false)
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    if (!email.trim()) return
+    setBusy(true)
+    setError('')
+    try {
+      await resetPassword(email)
+      setSent(true)
+    } catch (err) {
+      setError(err.message || 'Unable to send password reset email. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <AuthShell
+      title="Forgot Password"
+      intro="Enter the email address associated with your student account and we will send you a secure link to reset your password."
+    >
+      <div className="max-w-[28rem] space-y-4">
+        {sent ? (
+          <div className="card-rich text-white p-6 sm:p-7 space-y-4">
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-signal/15 border border-signal/40 text-2xl text-signal">
+              ✉️
+            </div>
+            <div>
+              <h2 className="font-display text-xl font-bold text-white">Reset Link Sent</h2>
+              <p className="mt-2 text-xs sm:text-sm text-white/70 leading-relaxed">
+                We've sent a password reset link to <strong className="text-white">{email}</strong>. Please check your inbox and follow the link to set a new password.
+              </p>
+              <p className="mt-2 text-[0.75rem] text-white/50">
+                Didn't receive the email? Make sure to check your spam/promotions folder, or request another link below.
+              </p>
+            </div>
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/login"
+                className="btn-brand py-2.5 px-4 text-center text-xs font-bold uppercase tracking-wider text-ink shadow-md"
+              >
+                Return to Log In
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSent(false)}
+                className="py-2.5 px-4 text-center text-xs font-semibold text-white/80 hover:text-white border border-white/15 rounded-xl hover:bg-white/5 transition"
+              >
+                Try different email
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 card-rich text-white p-5 sm:p-6">
+            <ErrorText>{error}</ErrorText>
+            <div>
+              <label className="label text-xs font-bold text-white/90" htmlFor="forgot-email">
+                Email Address
+              </label>
+              <input
+                id="forgot-email"
+                type="email"
+                required
+                autoComplete="email"
+                maxLength={100}
+                placeholder="name@example.com"
+                className="field py-2 text-xs sm:text-sm"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div>
+              <button
+                type="submit"
+                className="btn-brand shimmer-button w-full py-2.5 text-xs font-bold uppercase tracking-wider text-ink shadow-md"
+                disabled={busy}
+              >
+                {busy ? 'Sending link…' : 'Send Password Reset Link'}
+              </button>
+            </div>
+            <div className="pt-2 text-center text-xs text-white/60">
+              <span>Remember your password? </span>
+              <Link to="/login" className="link-line text-signal font-semibold">
+                Log in
+              </Link>
+            </div>
+          </form>
+        )}
+      </div>
+    </AuthShell>
+  )
+}
+
+// ---------- Reset Password ----------
+
+export function ResetPassword() {
+  usePageTitle('Set New Password')
+  const { updatePassword } = useAuth()
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState(false)
+
+  useEffect(() => {
+    // Check if URL hash indicates an error from Supabase recovery
+    const hash = window.location.hash
+    if (hash.includes('error=') || hash.includes('error_description=')) {
+      setError('This password reset link is invalid or has expired. Please request a new one.')
+    }
+  }, [])
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError('')
+
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.')
+      return
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match. Please re-enter.')
+      return
+    }
+
+    setBusy(true)
+    try {
+      await updatePassword(password)
+      setSuccess(true)
+    } catch (err) {
+      setError(err.message || 'Failed to update password. Your reset link may have expired.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <AuthShell
+      title="Reset Password"
+      intro="Create a new, secure password for your Theorem Academy student account."
+    >
+      <div className="max-w-[28rem] space-y-4">
+        {success ? (
+          <div className="card-rich text-white p-6 sm:p-7 space-y-4">
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-2xl text-emerald-400">
+              ✓
+            </div>
+            <div>
+              <h2 className="font-display text-xl font-bold text-white">Password Updated!</h2>
+              <p className="mt-2 text-xs sm:text-sm text-white/70 leading-relaxed">
+                Your password has been successfully reset. You can now use your new password to access your student portal.
+              </p>
+            </div>
+            <div className="pt-2">
+              <Link
+                to="/portal"
+                className="btn-brand shimmer-button block w-full py-2.5 text-center text-xs font-bold uppercase tracking-wider text-ink shadow-md"
+              >
+                Go to Student Portal →
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 card-rich text-white p-5 sm:p-6">
+            <ErrorText>{error}</ErrorText>
+
+            <PasswordField
+              id="new-password"
+              label="New Password"
+              autoComplete="new-password"
+              minLength={8}
+              hint="Must be at least 8 characters."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <PasswordField
+              id="confirm-password"
+              label="Confirm New Password"
+              autoComplete="new-password"
+              minLength={8}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+
+            <div>
+              <button
+                type="submit"
+                className="btn-brand shimmer-button w-full py-2.5 text-xs font-bold uppercase tracking-wider text-ink shadow-md"
+                disabled={busy}
+              >
+                {busy ? 'Updating password…' : 'Set New Password'}
+              </button>
+            </div>
+
+            <div className="pt-2 text-center text-xs text-white/60">
+              <Link to="/login" className="link-line text-signal font-semibold">
+                Back to Log In
+              </Link>
+            </div>
+          </form>
+        )}
       </div>
     </AuthShell>
   )

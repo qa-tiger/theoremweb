@@ -31,7 +31,10 @@ function EnquiryForm() {
   const [params] = useSearchParams()
   const [form, setForm] = useState(() => initialForm(params))
   const [status, setStatus] = useState('idle') // idle | sending | sent
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  const set = (k) => (e) => {
+    const val = k === 'message' ? e.target.value.slice(0, 200) : e.target.value
+    setForm({ ...form, [k]: val })
+  }
 
   async function submit(e) {
     e.preventDefault()
@@ -86,8 +89,8 @@ function EnquiryForm() {
       </div>
       <div>
         <label className="label text-xs font-bold text-white/90" htmlFor="message">Trading experience & goals <span className="font-normal text-white/50">(optional)</span></label>
-        <textarea id="message" rows={3} maxLength={1000} className="field py-2 text-xs sm:text-sm" value={form.message} onChange={set('message')} />
-        <p className="mt-1 text-right text-[0.68rem] text-white/40">{form.message.length}/1000</p>
+        <textarea id="message" rows={3} maxLength={200} className="field py-2 text-xs sm:text-sm" value={form.message} onChange={set('message')} />
+        <p className="mt-1 text-right text-[0.68rem] text-white/40">{form.message.length}/200</p>
       </div>
 
       <div className="pt-1">

@@ -84,7 +84,7 @@ export function ProgramDetail() {
           provider: {
             '@type': 'Organization',
             name: 'Theorem Academy',
-            sameAs: 'https://theoreminstitute.com',
+            sameAs: 'https://theoremacademy.com',
           },
           educationalCredentialAwarded: 'Certificate of Completion',
           hasCourseInstance: {

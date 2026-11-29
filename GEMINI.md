@@ -75,7 +75,7 @@
 
 ### Configuration (`src/config/`)
 - **`src/config/site.js`**
-  - `site`: Brand name, domain (`https://theoreminstitute.com`), WhatsApp number, contact emails, student review statistics (4.9 rating, 120+ reviews).
+  - `site`: Brand name, domain (`https://theoremacademy.com`), WhatsApp number, contact emails, student review statistics (4.9 rating, 120+ reviews).
   - `locations`: Physical training floors in Sharjah Media City (UAE) and Vasai West, Mumbai (India).
   - `programs`: Master definition of the 5 core market programs (Forex, Crypto, Equities, Indices, Commodities).
   - `teachers`: Lead mentors (Farhan Ahmed, Sohail Ahmed) and their taught markets.
@@ -186,3 +186,4 @@
 - **Preview Production Build:** `npm run preview`
 - **Lint Codebase:** `npm run lint`
 - **Git Push Remote:** `origin https://github.com/qa-tiger/theoremweb.git` (branch `main`)
+
