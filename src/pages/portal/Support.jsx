@@ -64,8 +64,19 @@ export default function Support() {
             </select>
           </div>
           <div>
-            <label className="label" htmlFor="msg">Message</label>
-            <textarea id="msg" required rows={5} className="field" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+            <div className="flex items-center justify-between">
+              <label className="label" htmlFor="msg">Message</label>
+              <span className="text-xs text-ink-soft">{form.message.length}/500</span>
+            </div>
+            <textarea
+              id="msg"
+              required
+              rows={5}
+              maxLength={500}
+              className="field"
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value.slice(0, 500) })}
+            />
           </div>
           {sent && <p role="status" className="border-l-4 border-bull bg-bull/10 px-4 py-3 text-sm">Ticket {sent} sent. We will reply to {user.email}.</p>}
           <button className="btn-primary" disabled={busy}>{busy ? 'Sending ticket…' : 'Send ticket'}</button>

@@ -4,7 +4,9 @@
 export const site = {
   name: 'Theorem Academy',
   description: 'Premier financial education academy with in-person training floors and live interactive global cohorts.',
-  email: 'admissions@theoreminstitute.com',
+  email: 'admissions@theoremacademy.com',
+  careersEmail: 'careers@theoremacademy.com',
+  domain: 'https://theoremacademy.com',
   phone: '+971 4 240 8899',
   whatsapp: '+971 58 500 8921',
   whatsappLink: 'https://wa.me/971585008921',

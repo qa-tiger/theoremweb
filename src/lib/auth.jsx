@@ -80,6 +80,7 @@ export function AuthProvider({ children }) {
     },
     resendVerification: api.resendVerificationEmail,
     resetPassword: api.resetPasswordForEmail,
+    updatePassword: api.updateUserPassword,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

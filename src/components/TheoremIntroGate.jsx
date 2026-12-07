@@ -57,9 +57,9 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
     let animId
     let time = 0
 
-    // Theorem chrome mark drawn on the center coin (replaces the dollar sign)
+    // Theorem chrome emblem extracted cleanly from the official logo canvas
     const logoImg = new Image()
-    logoImg.src = '/theorem-icon.png'
+    logoImg.src = '/logo-theorem.png'
 
     const isMobile = window.innerWidth < 768
     // Cap DPR to 1.0 on mobile and 1.5 on desktop for high-speed 60fps across all devices
@@ -83,14 +83,11 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
       // Outer ring: Crypto, Indices, Equity (spaced 120° apart in pure harmony)
       { symbol: '₿', sub: 'BTC', name: 'BTC', color: '#f7931a', radiusX: 320 * scaleFactor, radiusY: 102 * scaleFactor, speed: 0.28, offset: 0, size: isMobile ? 28 : 40, label: 'Learn Crypto' },
       { symbol: 'SPX', sub: 'SP500', name: 'SPX', color: '#c084fc', radiusX: 320 * scaleFactor, radiusY: 102 * scaleFactor, speed: 0.28, offset: (2 * Math.PI) / 3, size: isMobile ? 28 : 40, label: 'Learn Indices' },
-      { symbol: 'د.إ', sub: 'AED', name: 'AED', color: '#d4af37', radiusX: 320 * scaleFactor, radiusY: 102 * scaleFactor, speed: 0.28, offset: (4 * Math.PI) / 3, size: isMobile ? 27 : 38, label: 'Learn Equity' },
+      { isAed: true, symbol: 'AED', sub: 'AED', name: 'AED', color: '#d4af37', radiusX: 320 * scaleFactor, radiusY: 102 * scaleFactor, speed: 0.28, offset: (4 * Math.PI) / 3, size: isMobile ? 27 : 38, label: 'Learn Equity' },
 
       // Inner ring: Commodities & Forex (spaced 180° apart with gentle phase variation)
       { symbol: 'XAU', sub: 'Au • GOLD', name: 'XAU', color: '#f59e0b', radiusX: 245 * scaleFactor, radiusY: 78 * scaleFactor, speed: 0.35, offset: Math.PI / 4, size: isMobile ? 28 : 40, label: 'Learn Commodities' },
-      { symbol: '€', sub: 'FOREX', name: 'EUR', color: '#60a5fa', radiusX: 245 * scaleFactor, radiusY: 78 * scaleFactor, speed: 0.35, offset: (5 * Math.PI) / 4, size: isMobile ? 27 : 38, label: 'Learn Forex' },
-
-      // Bonus USD flourish: its own smaller orbit, not tied to either ring's label scheme
-      { symbol: '$', sub: 'USD', name: 'USD', color: '#22c55e', radiusX: 270 * scaleFactor, radiusY: 88 * scaleFactor, speed: 0.32, offset: Math.PI * 1.1, size: isMobile ? 22 : 32 },
+      { symbol: '$', sub: 'FOREX', name: 'USD', color: '#22c55e', radiusX: 245 * scaleFactor, radiusY: 78 * scaleFactor, speed: 0.35, offset: (5 * Math.PI) / 4, size: isMobile ? 28 : 40, label: 'Learn Forex' },
     ]
 
     // Floating Golden Dust Sparkles (optimized: 16 on mobile, 32 on desktop, zero heavy shadowBlur)
@@ -177,15 +174,34 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
         ctx.stroke()
 
         // Coin Currency / Asset Symbol (Adaptive sizing for single-char & multi-letter tickers)
-        const symLen = asset.symbol.length
-        const fontScale = symLen <= 1 ? 0.82 : symLen === 2 ? 0.68 : 0.54
-        const symbolFontSize = Math.round(asset.size * fontScale)
-        ctx.fillStyle = '#ffffff'
-        ctx.font = `bold ${symbolFontSize}px "Plus Jakarta Sans", sans-serif`
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'middle'
         const yOffset = asset.sub ? -Math.round(asset.size * 0.14) : 0.5
-        ctx.fillText(asset.symbol, 0, yOffset)
+
+        if (asset.isAed) {
+          // Official UAE Dirham Currency Symbol: Capital 'D' with double crossbars
+          const symSize = Math.round(asset.size * 0.82)
+          ctx.font = `bold ${symSize}px Georgia, "Times New Roman", serif`
+          ctx.fillStyle = '#ffffff'
+          ctx.textAlign = 'center'
+          ctx.textBaseline = 'middle'
+          ctx.fillText('D', 0, yOffset)
+
+          // Two parallel horizontal cross-bars through the D (matching official UAE Dirham symbol)
+          const barW = symSize * 0.82
+          const barH = Math.max(1.8, Math.round(symSize * 0.08))
+          const barOffset = symSize * 0.11
+          ctx.fillStyle = '#ffffff'
+          ctx.fillRect(-barW * 0.52, yOffset - barOffset - barH / 2, barW, barH)
+          ctx.fillRect(-barW * 0.52, yOffset + barOffset - barH / 2, barW, barH)
+        } else {
+          const symLen = asset.symbol.length
+          const fontScale = symLen <= 1 ? 0.82 : symLen === 2 ? 0.68 : 0.54
+          const symbolFontSize = Math.round(asset.size * fontScale)
+          ctx.fillStyle = '#ffffff'
+          ctx.font = `bold ${symbolFontSize}px "Plus Jakarta Sans", sans-serif`
+          ctx.textAlign = 'center'
+          ctx.textBaseline = 'middle'
+          ctx.fillText(asset.symbol, 0, yOffset)
+        }
 
         // Subtitle badge on coin face (e.g. "Au • GOLD", "SP500", "BTC")
         if (asset.sub) {
@@ -257,20 +273,24 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
       ctx.lineWidth = 1.5
       ctx.stroke()
 
-      // Center Embossed Theorem Mark on Coin
+      // Center Embossed Theorem Mark on Coin (cropped dynamically from the full PNG lockup)
       if (cosAngle > 0.15 && logoImg.complete && logoImg.naturalWidth) {
         ctx.save()
         ctx.scale(cosAngle, 1)
 
-        const aspect = logoImg.naturalWidth / logoImg.naturalHeight
-        const drawH = coinRadius * (mob ? 1.15 : 1.25)
+        const sx = logoImg.naturalWidth * 0.055
+        const sy = logoImg.naturalHeight * 0.24
+        const sw = logoImg.naturalWidth * 0.34
+        const sh = logoImg.naturalHeight * 0.50
+        const aspect = sw / sh
+        const drawH = coinRadius * (mob ? 1.18 : 1.28)
         const drawW = drawH * aspect
 
         ctx.shadowColor = 'rgba(20, 22, 26, 0.55)'
         ctx.shadowBlur = 5
         ctx.shadowOffsetX = 1.5
         ctx.shadowOffsetY = 2.5
-        ctx.drawImage(logoImg, -drawW / 2, -drawH / 2, drawW, drawH)
+        ctx.drawImage(logoImg, sx, sy, sw, sh, -drawW / 2, -drawH / 2, drawW, drawH)
 
         ctx.restore()
       } else if (cosAngle <= -0.15) {
@@ -377,7 +397,7 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
       {/* 3D Moving Art Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full pointer-events-none cursor-default" />
 
-      {/* Minimal Top Header: Just a subtle Skip in the corner */}
+      {/* Minimal Top Header */}
       <header className="relative z-10 flex items-center justify-between p-6 sm:p-10 pointer-events-none">
         <div className="flex items-center gap-2.5 opacity-85">
           <span className="size-2 rounded-full bg-signal animate-pulse" />
@@ -385,13 +405,6 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
             Theorems we decode, markets you conquer
           </span>
         </div>
-        <button
-          type="button"
-          onClick={(e) => { e.stopPropagation(); handleSkip() }}
-          className="pointer-events-auto rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-xs font-semibold text-white/80 backdrop-blur-md hover:border-signal hover:text-signal transition-all"
-        >
-          Skip [ESC]
-        </button>
       </header>
 
       {/* Bottom Center: Minimalist Luxury ENTER THEOREM Action */}
