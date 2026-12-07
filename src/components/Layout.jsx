@@ -209,11 +209,16 @@ export function Nav({ isHidden = false, animateIn = false }) {
               <div className="mt-3 pt-3 border-t border-white/10 px-1">
                 <Link
                   to="/programs"
-                  className="group/bundle flex items-center justify-between gap-3 rounded-xl border border-signal/50 bg-gradient-to-r from-signal/15 via-signal/8 to-signal/15 px-4 py-3 transition-all duration-300 hover:border-signal hover:from-signal/25 hover:via-signal/15 hover:to-signal/25 hover:shadow-[0_0_20px_rgba(216,221,227,0.15)]"
+                  className="group/bundle flex items-center justify-between gap-3 rounded-xl border-2 border-signal bg-gradient-to-r from-signal/25 via-signal/15 to-signal/25 px-4 py-3 shadow-[0_0_20px_rgba(216,221,227,0.2)] transition-all duration-300 hover:from-signal/35 hover:via-signal/20 hover:to-signal/35 hover:shadow-[0_0_28px_rgba(216,221,227,0.3)]"
                 >
-                  <div>
-                    <span className="block text-xs font-extrabold text-white group-hover/bundle:text-signal transition-colors">Learn all programs — save {bundlePackage.discountPercent}%</span>
-                    <span className="block text-[0.62rem] text-white/50 font-medium mt-0.5">Bundle all 4 courses at one discounted price</span>
+                  <div className="flex items-center gap-3">
+                    <span className="shrink-0 rounded-full bg-signal px-2.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-wide text-black animate-pulse">
+                      Save {bundlePackage.discountPercent}%
+                    </span>
+                    <div>
+                      <span className="block text-xs font-extrabold text-white group-hover/bundle:text-signal transition-colors">Learn all programs</span>
+                      <span className="block text-[0.62rem] text-white/60 font-medium mt-0.5">Bundle all 4 courses at one discounted price</span>
+                    </div>
                   </div>
                   <span className="text-signal text-sm font-bold transition-transform duration-200 group-hover/bundle:translate-x-1">→</span>
                 </Link>
@@ -337,11 +342,16 @@ export function Nav({ isHidden = false, animateIn = false }) {
                   <Link
                     to="/programs"
                     onClick={close}
-                    className="flex items-center justify-between gap-2.5 mt-2 rounded-xl border border-signal/50 bg-gradient-to-r from-signal/15 via-signal/8 to-signal/15 px-3 py-2.5 transition-all"
+                    className="flex items-center justify-between gap-2.5 mt-2 rounded-xl border-2 border-signal bg-gradient-to-r from-signal/25 via-signal/15 to-signal/25 px-3 py-2.5 shadow-[0_0_16px_rgba(216,221,227,0.2)] transition-all"
                   >
-                    <div>
-                      <span className="block text-xs font-extrabold text-white">Learn all programs — save {bundlePackage.discountPercent}%</span>
-                      <span className="block text-[0.6rem] text-white/50 font-medium mt-0.5">Bundle all 4 courses at one discounted price</span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="shrink-0 rounded-full bg-signal px-2 py-1 text-[0.62rem] font-extrabold uppercase tracking-wide text-black animate-pulse">
+                        Save {bundlePackage.discountPercent}%
+                      </span>
+                      <div>
+                        <span className="block text-xs font-extrabold text-white">Learn all programs</span>
+                        <span className="block text-[0.6rem] text-white/60 font-medium mt-0.5">Bundle all 4 courses, one discounted price</span>
+                      </div>
                     </div>
                     <span className="text-signal text-sm font-bold">→</span>
                   </Link>

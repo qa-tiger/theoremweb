@@ -364,11 +364,11 @@ export function Offer({ className = 'bg-card/40' }) {
 
         {/* Right Column: Bundle Ticket */}
         <div className="col-span-4 sm:col-span-8 lg:col-span-5">
-          <Ticket className="relative p-5 sm:p-7 overflow-hidden rounded-2xl">
-            <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">
+          <Ticket className="relative p-5 sm:p-7 overflow-hidden rounded-2xl border-2 border-signal shadow-[0_0_30px_rgba(216,221,227,0.18)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-wider text-black animate-pulse">
               {bundlePackage.title}
             </span>
-            <p className="mt-1 text-[0.7rem] text-white/60 font-medium">Offline • Live Online</p>
+            <p className="mt-1.5 text-[0.7rem] text-white/60 font-medium">Offline • Live Online</p>
 
             <p className="mt-4 text-xl sm:text-2xl font-display font-extrabold text-white leading-snug">
               Save {bundlePackage.discountPercent}% versus enrolling in each program separately.
@@ -545,14 +545,7 @@ export function Experience() {
         />
         <div className="col-span-4 sm:col-span-8 lg:col-span-5 flex flex-col gap-6">
           <ImageBlock
-            ratio="16/9"
-            src="/campus/lecture-hall.jpeg"
-            alt="Interactive lecture room with whiteboard"
-            caption="Lecture Room & Strategy Discussion Hall"
-            className="w-full"
-          />
-          <ImageBlock
-            ratio="16/9"
+            ratio="4/3"
             src="/campus/classroom-desks.jpeg"
             alt="Classroom seating and seminar desks"
             caption="Student Seminar & Practice Space"

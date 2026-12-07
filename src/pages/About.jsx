@@ -8,7 +8,7 @@ export default function About() {
       <SEO
         title="About Our Academy & Mission"
         description="Discover Theorem Academy's vision, institutional market philosophy, physical trading floors in UAE & India, and commitment to disciplined, professional capital markets education."
-        keywords="about theorem academy, institutional trading institute, trading academy dubai, trading floors mumbai, farhan ahmed trader"
+        keywords="about theorem academy, institutional trading institute, trading academy dubai, trading floors mumbai"
       />
       <PageHeader
         title="An institutional academy for modern capital markets."

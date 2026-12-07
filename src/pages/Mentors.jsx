@@ -1,7 +1,5 @@
 import SEO from '../components/SEO'
 import { FinalCta, PageHeader, Stories, usePageTitle } from '../components/sections'
-import { FacultyProfile } from '../components/ui'
-import { teachers } from '../config/site'
 
 export default function Mentors() {
   usePageTitle('Our Team')
@@ -9,16 +7,24 @@ export default function Mentors() {
     <>
       <SEO
         title="Lead Mentors & Trading Faculty"
-        description="Meet the seasoned institutional traders and mentors behind Theorem Academy. Decades of combined proprietary trading experience across FX, digital assets, and equities."
-        keywords="trading mentors, institutional traders, forex mentors dubai, stock market faculty, theorem academy team"
+        description="Meet the institutional faculty behind Theorem Academy. Decades of combined proprietary trading experience across FX, digital assets, and equities."
+        keywords="institutional traders, forex mentors dubai, stock market faculty, theorem academy team"
       />
       <PageHeader
         title="The people behind Theorem."
         intro="Dedicated mentors guiding your cohort curriculum, supported by our technology and engineering team."
       />
       <section className="py-10 sm:py-14">
-        <div className="wrap space-y-12 sm:space-y-16 lg:space-y-20">
-          {teachers.map((t, i) => <FacultyProfile key={t.name} person={t} reverse={i % 2 === 1} />)}
+        <div className="wrap">
+          <div className="card-rich max-w-3xl p-6 sm:p-8 text-white">
+            <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">Faculty</span>
+            <h2 className="mt-2.5 font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Guided by Theorem Academy's mentor team.
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-white/70 leading-relaxed">
+              Every cohort is led by one dedicated mentor from day one through course completion, with direct 1-on-1 assignment reviews and a written risk plan at the end. No automated bots or revolving instructors.
+            </p>
+          </div>
         </div>
       </section>
 

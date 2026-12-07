@@ -12,17 +12,20 @@ const mentorFor = (program) => teachers.find((t) => t.teaches.includes(program.t
 function BundleBanner() {
   return (
     <Section tight className="bg-[#09090b] border-t border-white/10">
-      <div className="card-rich flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div>
-          <span className="badge-signal text-xs font-bold uppercase tracking-wider py-0.5 px-2.5">All 4 programs</span>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+      <div className="relative flex flex-col items-start gap-5 overflow-hidden rounded-2xl border-2 border-signal bg-gradient-to-br from-signal/20 via-[#15151d] to-signal/10 p-6 shadow-[0_0_32px_rgba(216,221,227,0.15)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="absolute -right-16 -top-16 size-56 rounded-full bg-signal/20 blur-3xl pointer-events-none" aria-hidden="true" />
+        <div className="relative">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-black animate-pulse">
+            Save 40% — All 4 programs
+          </span>
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Learn all programs and save 40%.
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-white/70 leading-relaxed max-w-xl">
             Forex, Crypto, Equity, Indices and Commodities together, with the same mentors and one student portal.
           </p>
         </div>
-        <Link to="/contact?package=all-programs-bundle" className="btn-brand py-2.5 px-5 text-xs sm:text-sm font-bold text-center shrink-0">
+        <Link to="/contact?package=all-programs-bundle" className="btn-brand shimmer-button relative py-3 px-6 text-xs sm:text-sm font-bold text-center shrink-0 shadow-lg">
           Contact us about the bundle
         </Link>
       </div>

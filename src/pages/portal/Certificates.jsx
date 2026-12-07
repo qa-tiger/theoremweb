@@ -6,7 +6,7 @@ import { useMyCourses } from './Portal'
 
 // Sized in container units (cqw) so it scales with its own width and prints identically.
 function Certificate({ name, program, date, id }) {
-  const mentor = teachers.find((t) => t.teaches.includes(program.title)) || teachers[0]
+  const mentor = teachers.find((t) => t.teaches.includes(program.title)) || { name: 'Theorem Academy', role: 'Faculty' }
   return (
     <div className="certificate grid aspect-[1.414] w-full grid-cols-[27%_1fr] border border-white/20 bg-white text-black [container-type:inline-size] shadow-xl rounded-lg overflow-hidden">
       <div className="flex flex-col justify-between bg-board p-[4cqw] text-white">

@@ -280,9 +280,9 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
         ctx.save()
         ctx.scale(Math.abs(cosAngle), 1)
 
-        const fontSize = Math.round(coinRadius * 0.24)
+        const fontSize = Math.round(coinRadius * 0.27)
         const letterSpacingPx = fontSize * 0.1
-        ctx.font = `800 ${fontSize}px "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif`
+        ctx.font = `900 ${fontSize}px "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
         try { ctx.letterSpacing = `${letterSpacingPx}px` } catch { /* unsupported in this browser */ }
@@ -305,6 +305,13 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
         textGrad.addColorStop(0.42, '#c3c9d1')
         textGrad.addColorStop(0.55, '#6b7280')
         textGrad.addColorStop(1, '#2f3237')
+
+        // A thin stroke reinforces the letterforms' weight at the condensed width
+        ctx.lineJoin = 'round'
+        ctx.lineWidth = fontSize * 0.035
+        ctx.strokeStyle = '#2f3237'
+        ctx.strokeText('THEOREM', 0, 0)
+
         ctx.fillStyle = textGrad
         ctx.fillText('THEOREM', 0, 0)
 
@@ -362,7 +369,8 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
       role="dialog"
       aria-modal="true"
       aria-label="Theorem 3D Financial Intro"
-      className={`fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#050508] text-white transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+      onClick={handleEnter}
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col justify-between overflow-hidden bg-[#050508] text-white transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
         isExiting ? 'scale-110 opacity-0 pointer-events-none' : 'scale-100 opacity-100'
       }`}
     >
@@ -379,7 +387,7 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
         </div>
         <button
           type="button"
-          onClick={handleSkip}
+          onClick={(e) => { e.stopPropagation(); handleSkip() }}
           className="pointer-events-auto rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-xs font-semibold text-white/80 backdrop-blur-md hover:border-signal hover:text-signal transition-all"
         >
           Skip [ESC]
@@ -390,7 +398,7 @@ export default function TheoremIntroGate({ forceOpen = false, onEnter, onClose }
       <footer className="relative z-10 flex flex-col items-center justify-center pb-12 sm:pb-16 pointer-events-none">
         <button
           type="button"
-          onClick={handleEnter}
+          onClick={(e) => { e.stopPropagation(); handleEnter() }}
           className={`enter-glow-button pointer-events-auto shimmer-button group relative flex items-center gap-3 rounded-full border border-signal/60 bg-gradient-to-r from-[#aab0bb] via-[#ffffff] to-[#aab0bb] px-12 py-5 text-base sm:text-lg font-extrabold text-[#101114] transition-all transform hover:scale-105 active:scale-95 ${
             isExiting ? 'speaking-active' : ''
           }`}

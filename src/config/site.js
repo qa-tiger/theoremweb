@@ -36,29 +36,10 @@ export const locations = [
   },
 ]
 
-// photo: path under /public, e.g. '/mentors/farhan.jpg'. Until then a captioned placeholder is shown.
-export const teachers = [
-  {
-    id: 'farhan',
-    name: 'Farhan',
-    role: 'Lead Mentor, Forex',
-    photo: null,
-    teaches: ['Forex Basic', 'Forex Intermediate', 'Forex Advanced'],
-    focus: 'Price action, market structure and risk management',
-    bio: 'Farhan leads the forex programs. His classes start from a blank chart and end with a written plan, and he reviews the assignments every student logs during the course.',
-    initials: 'F',
-  },
-  {
-    id: 'sohail',
-    name: 'Sohail Ahmed',
-    role: 'Mentor at Theorem',
-    photo: '/mentors/sohail.jpg',
-    teaches: ['Crypto Basic', 'Crypto Intermediate', 'Crypto Advanced', 'Equity Basic', 'Equity Intermediate', 'Equity Advanced', 'Indices Basic', 'Indices Intermediate', 'Indices Advanced', 'Commodity Basic', 'Commodity Intermediate', 'Commodity Advanced'],
-    focus: 'Cryptocurrency, blockchain technology, digital assets safety, equity & commodities markets',
-    bio: 'Sohail brings over two decades of financial sector and banking training experience, including nearly a decade as a Training Specialist at Mashreq Bank alongside credentials from Princeton University and IG Academy. He mentors students across digital assets and equities with a focus on risk discipline, capital protection, and practical market understanding.',
-    initials: 'SA',
-  },
-]
+// photo: path under /public, e.g. '/mentors/name.jpg'. Until then a captioned placeholder is shown.
+// No individual mentors are listed publicly right now — certificates and program pages
+// fall back to the generic Theorem Academy faculty signature (see mentorFor/Certificate).
+export const teachers = []
 
 // price is in INR; priceAed is shown when a student pays in AED.
 // Each market (Forex, Crypto, Equity, Indices, Commodities) runs as three tiers: Basic, Intermediate, Advanced.
