@@ -8,6 +8,10 @@ const Home = lazy(() => import('./pages/Home'))
 const Programs = lazy(() => import('./pages/Programs').then((m) => ({ default: m.Programs })))
 const ProgramDetail = lazy(() => import('./pages/Programs').then((m) => ({ default: m.ProgramDetail })))
 const Technology = lazy(() => import('./pages/Technology'))
+const TradingCalculators = lazy(() => import('./pages/Toolkit').then((m) => ({ default: m.TradingCalculators })))
+const TemplatesChecklists = lazy(() => import('./pages/Toolkit').then((m) => ({ default: m.TemplatesChecklists })))
+const MarketSessions = lazy(() => import('./pages/Toolkit').then((m) => ({ default: m.MarketSessions })))
+const InstitutionalGlossary = lazy(() => import('./pages/Toolkit').then((m) => ({ default: m.InstitutionalGlossary })))
 const About = lazy(() => import('./pages/About'))
 const Careers = lazy(() => import('./pages/Careers'))
 const Partners = lazy(() => import('./pages/Partners'))
@@ -70,6 +74,10 @@ export default function App() {
               <Route path="tools" element={<Technology />} />
               <Route path="ebooks" element={<Technology />} />
               <Route path="free-ebooks" element={<Technology />} />
+              <Route path="calculators" element={<TradingCalculators />} />
+              <Route path="templates" element={<TemplatesChecklists />} />
+              <Route path="sessions" element={<MarketSessions />} />
+              <Route path="glossary" element={<InstitutionalGlossary />} />
               <Route path="about" element={<About />} />
               <Route path="careers" element={<Careers />} />
               <Route path="partners" element={<Partners />} />

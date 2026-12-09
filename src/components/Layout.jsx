@@ -60,6 +60,39 @@ const NAV_LINKS = [
   ['Contact', '/contact'],
 ]
 
+const TOOLKIT_LINKS = [
+  {
+    to: '/ebooks',
+    icon: '📘',
+    title: 'Free E-books & Guides',
+    desc: 'Download workbooks, risk frameworks and checklists',
+  },
+  {
+    to: '/calculators',
+    icon: '🧮',
+    title: 'Trading Calculators',
+    desc: 'Position sizing, lot calculator & R:R expectancy tools',
+  },
+  {
+    to: '/templates',
+    icon: '✅',
+    title: 'Templates & Checklists',
+    desc: 'Pre-trade execution protocol & trade journal templates',
+  },
+  {
+    to: '/sessions',
+    icon: '🕒',
+    title: 'Market Sessions & Calendar',
+    desc: 'Live global session clock & macro event schedule',
+  },
+  {
+    to: '/glossary',
+    icon: '📖',
+    title: 'Institutional Glossary',
+    desc: 'Smart Money Concepts, order flow & risk terminology',
+  },
+]
+
 // Programs grouped by market for the Courses mega-menu — each market shows its
 // Basic / Intermediate / Advanced tiers together.
 const MARKETS = ['Forex', 'Crypto', 'Equity', 'Indices', 'Commodities']
@@ -260,19 +293,22 @@ export function Nav({ isHidden = false, animateIn = false }) {
               </svg>
             </NavLink>
 
-            {/* Technology Dropdown Menu */}
-            <div className="absolute top-full left-0 w-72 rounded-2xl bg-[#121218] border border-white/15 p-3 shadow-2xl backdrop-blur-2xl opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+            {/* Knowledge Toolkit Dropdown Menu */}
+            <div className="absolute top-full left-0 w-80 rounded-2xl bg-[#121218] border border-white/15 p-3 shadow-2xl backdrop-blur-2xl opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
               <div className="space-y-1">
-                <Link
-                  to="/ebooks"
-                  className="flex flex-col p-2.5 rounded-xl hover:bg-white/5 hover:border-signal/30 border border-transparent transition-all group/item"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">📘</span>
-                    <span className="font-bold text-xs text-white group-hover/item:text-signal transition-colors">Free E-books & Guides</span>
-                  </div>
-                  <span className="text-[0.72rem] text-white/60 mt-0.5">Download workbooks, risk frameworks and checklists</span>
-                </Link>
+                {TOOLKIT_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="flex flex-col p-2.5 rounded-xl hover:bg-white/5 hover:border-signal/30 border border-transparent transition-all group/item"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-base">{item.icon}</span>
+                      <span className="font-bold text-xs text-white group-hover/item:text-signal transition-colors">{item.title}</span>
+                    </div>
+                    <span className="text-[0.72rem] text-white/60 mt-0.5">{item.desc}</span>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -384,13 +420,17 @@ export function Nav({ isHidden = false, animateIn = false }) {
               </button>
               {mobileTechOpen && (
                 <div className="mt-2 space-y-2 pl-3 border-l border-white/10">
-                  <Link
-                    to="/ebooks"
-                    onClick={close}
-                    className="block py-1.5 text-sm font-semibold text-white/80 hover:text-signal"
-                  >
-                    Free E-books & Guides
-                  </Link>
+                  {TOOLKIT_LINKS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={close}
+                      className="flex items-center gap-2 py-1.5 text-sm font-semibold text-white/80 hover:text-signal"
+                    >
+                      <span aria-hidden="true">{item.icon}</span>
+                      <span>{item.title}</span>
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
