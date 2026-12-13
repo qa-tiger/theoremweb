@@ -5,7 +5,7 @@ const LOCATIONS = [
   {
     id: 'offline',
     title: 'Offline',
-    image: '/campus/offline-classroom-session.jpg',
+    image: '/campus/offline-classroom-session.webp',
     hours: 'Mon – Sat, 10:00 – 19:00 IST / GST',
     perks: [
       'In-person multi-monitor terminal desks',
@@ -17,7 +17,7 @@ const LOCATIONS = [
   {
     id: 'online',
     title: 'Online',
-    image: '/campus/online-live-connect.jpg',
+    image: '/campus/online-live-connect.webp',
     hours: 'Evening & Weekend Batches (GST / IST)',
     perks: [
       'Live interactive screen-sharing & chart markups',
@@ -80,6 +80,7 @@ export default function CampusShowcase({ activeId = 'offline', onSelect }) {
             alt={activeLocation.title}
             className="photo-fade h-full w-full object-cover object-center brightness-105 contrast-102 transition-transform duration-700 ease-out hover:scale-105"
             loading="eager"
+            decoding="async"
           />
           {/* Subtle Balanced Contrast Gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#101016]/85 via-transparent to-black/20 pointer-events-none" />

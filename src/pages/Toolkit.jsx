@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { FinalCta, PageHeader, usePageTitle } from '../components/sections'
 import { Section } from '../components/ui'
+import { SUPABASE_EBOOKS_BUCKET_NAME } from '../config/ebooks'
+import { getStoragePublicUrl } from '../lib/supabase'
 
 // Shared quick-switcher bar across all 5 Knowledge Toolkit pages
 const TOOLKIT_TABS = [
@@ -85,63 +87,33 @@ export function TradingCalculators() {
     }
   }, [balance, riskPct, stopLossPips, instrument])
 
-  // Risk-to-Reward & Expectancy Calculator State
-  const [direction, setDirection] = useState('long')
-  const [entryPrice, setEntryPrice] = useState('1.0850')
-  const [slPrice, setSlPrice] = useState('1.0820')
-  const [tpPrice, setTpPrice] = useState('1.0940')
-  const [winRate, setWinRate] = useState(45)
-
-  const rrMetrics = useMemo(() => {
-    const e = parseFloat(entryPrice) || 0
-    const s = parseFloat(slPrice) || 0
-    const t = parseFloat(tpPrice) || 0
-
-    const riskDist = direction === 'long' ? e - s : s - e
-    const rewardDist = direction === 'long' ? t - e : e - t
-    const valid = riskDist > 0 && rewardDist > 0
-    const rrRatio = valid ? rewardDist / riskDist : 0
-    const breakEvenWinRate = valid ? (1 / (1 + rrRatio)) * 100 : 0
-    const wr = Math.min(100, Math.max(0, Number(winRate) || 0)) / 100
-    const expectancyR = valid ? wr * rrRatio - (1 - wr) * 1 : 0
-
-    return {
-      valid,
-      riskDist: Math.abs(riskDist),
-      rewardDist: Math.abs(rewardDist),
-      rrRatio,
-      breakEvenWinRate,
-      expectancyR,
-    }
-  }, [direction, entryPrice, slPrice, tpPrice, winRate])
-
   return (
     <>
       <SEO
-        title="Trading Calculators — Position Size & Risk-Reward"
-        description="Institutional position size calculator, lot calculator, and risk-to-reward expectancy tool for Forex, Gold, Indices, and Crypto traders."
-        keywords="forex position size calculator, lot size calculator, risk reward calculator, prop firm risk calculator"
+        title="Trading Calculators — Position Size & Lot Calculator"
+        description="Institutional position size calculator and lot size calculator for Forex, Gold, Indices, and Crypto traders."
+        keywords="forex position size calculator, lot size calculator, prop firm risk calculator"
       />
       <PageHeader
         title="Trading Calculators."
-        intro="Precision risk sizing separates funded traders from gamblers. Calculate exact lot sizes, stop-loss exposure, and statistical expectancy before placing any order."
+        intro="Precision risk sizing separates funded traders from gamblers. Calculate exact lot sizes and stop-loss exposure before placing any order."
       />
       <ToolkitTabs />
 
       <Section
-        title="Risk & Expectancy Suite."
-        intro="Use both institutional calculators below to standardize your position sizing and verify minimum R:R thresholds."
+        title="Position Size Calculator."
+        intro="Standardize your position sizing across Forex, Gold, Indices, and Crypto before entering any trade."
       >
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Calculator 1: Position Size Calculator */}
-          <div className="rounded-2xl border border-white/10 bg-[#121218] p-6 sm:p-7 space-y-6">
+        <div className="max-w-2xl mx-auto">
+          {/* Position Size Calculator */}
+          <div className="rounded-2xl border border-white/10 bg-[#121218] p-6 sm:p-8 space-y-6">
             <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">
-                  Tool 01
+                  Risk Tool
                 </span>
                 <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
-                  Position Size Calculator
+                  Position Size & Lot Calculator
                 </h3>
                 <p className="mt-1 text-xs text-white/60">
                   Compute exact lots based on your account equity and stop-loss distance.
@@ -238,7 +210,7 @@ export function TradingCalculators() {
             <div className="rounded-xl border border-signal/35 bg-black/50 p-5 space-y-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                  Recommended Lot Size
+                  Standard Lots (1.00)
                 </span>
                 <span className="font-display text-3xl sm:text-4xl font-extrabold text-signal">
                   {posMetrics.standardLots.toFixed(2)} <span className="text-sm font-bold text-white/70">Lots</span>
@@ -252,11 +224,13 @@ export function TradingCalculators() {
                 </div>
                 <div>
                   <span className="block text-[0.65rem] uppercase tracking-wider text-white/50">Mini Lots</span>
-                  <span className="mt-0.5 block text-sm font-bold text-white">{posMetrics.miniLots.toFixed(2)}</span>
+                  <span className="mt-0.5 block text-sm font-bold text-white">0.10 Lots</span>
+                  <span className="block text-[0.62rem] text-white/45">{posMetrics.miniLots.toFixed(2)} mini lots</span>
                 </div>
                 <div>
                   <span className="block text-[0.65rem] uppercase tracking-wider text-white/50">Micro Lots</span>
-                  <span className="mt-0.5 block text-sm font-bold text-white">{posMetrics.microLots.toFixed(1)}</span>
+                  <span className="mt-0.5 block text-sm font-bold text-white">0.01 Lots</span>
+                  <span className="block text-[0.62rem] text-white/45">{posMetrics.microLots.toFixed(2)} micro lots</span>
                 </div>
               </div>
 
@@ -264,146 +238,6 @@ export function TradingCalculators() {
                 <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[0.72rem] text-amber-300">
                   ⚠️ Institutional rule check: Risking over 2% per trade increases prop-firm daily drawdown breach risk.
                 </p>
-              )}
-            </div>
-          </div>
-
-          {/* Calculator 2: Risk-to-Reward & Expectancy */}
-          <div className="rounded-2xl border border-white/10 bg-[#121218] p-6 sm:p-7 space-y-6">
-            <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
-              <div>
-                <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">
-                  Tool 02
-                </span>
-                <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
-                  Risk-to-Reward & Expectancy
-                </h3>
-                <p className="mt-1 text-xs text-white/60">
-                  Validate your trade geometry and long-term edge before execution.
-                </p>
-              </div>
-              <span className="text-2xl" aria-hidden="true">⚖️</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-black/50 p-1.5 border border-white/10">
-              {['long', 'short'].map((dir) => (
-                <button
-                  key={dir}
-                  type="button"
-                  onClick={() => setDirection(dir)}
-                  className={`rounded-lg py-2 text-xs font-bold uppercase tracking-wider transition ${
-                    direction === dir
-                      ? dir === 'long'
-                        ? 'bg-emerald-500 text-black'
-                        : 'bg-rose-500 text-white'
-                      : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  {dir === 'long' ? '▲ Long (Buy)' : '▼ Short (Sell)'}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <label className="label text-xs font-bold text-white/90" htmlFor="rr-entry">
-                  Entry Price
-                </label>
-                <input
-                  id="rr-entry"
-                  type="number"
-                  step="any"
-                  className="field py-2 text-sm"
-                  value={entryPrice}
-                  onChange={(e) => setEntryPrice(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="label text-xs font-bold text-white/90" htmlFor="rr-sl">
-                  Stop Loss
-                </label>
-                <input
-                  id="rr-sl"
-                  type="number"
-                  step="any"
-                  className="field py-2 text-sm"
-                  value={slPrice}
-                  onChange={(e) => setSlPrice(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="label text-xs font-bold text-white/90" htmlFor="rr-tp">
-                  Take Profit
-                </label>
-                <input
-                  id="rr-tp"
-                  type="number"
-                  step="any"
-                  className="field py-2 text-sm"
-                  value={tpPrice}
-                  onChange={(e) => setTpPrice(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <label htmlFor="rr-winrate" className="font-bold text-white/85">
-                  Strategy Historical Win Rate
-                </label>
-                <span className="font-mono font-bold text-signal">{winRate}%</span>
-              </div>
-              <input
-                id="rr-winrate"
-                type="range"
-                min="10"
-                max="90"
-                value={winRate}
-                onChange={(e) => setWinRate(e.target.value)}
-                className="w-full accent-signal cursor-pointer"
-              />
-            </div>
-
-            <div className="rounded-xl border border-white/15 bg-black/50 p-5 space-y-4">
-              {!rrMetrics.valid ? (
-                <p className="text-xs text-rose-400">
-                  Enter valid {direction === 'long' ? 'Take Profit > Entry > Stop Loss' : 'Stop Loss > Entry > Take Profit'} price levels.
-                </p>
-              ) : (
-                <>
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                      Risk : Reward Ratio
-                    </span>
-                    <span className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                      1 : <span className="text-signal">{rrMetrics.rrRatio.toFixed(2)}</span>
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-3 text-center">
-                    <div>
-                      <span className="block text-[0.65rem] uppercase tracking-wider text-white/50">
-                        Break-Even Win Rate
-                      </span>
-                      <span className="mt-0.5 block text-sm font-bold text-white">
-                        {rrMetrics.breakEvenWinRate.toFixed(1)}%
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[0.65rem] uppercase tracking-wider text-white/50">
-                        Expectancy Per Trade
-                      </span>
-                      <span
-                        className={`mt-0.5 block text-sm font-bold ${
-                          rrMetrics.expectancyR >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                        }`}
-                      >
-                        {rrMetrics.expectancyR >= 0 ? '+' : ''}
-                        {rrMetrics.expectancyR.toFixed(2)}R
-                      </span>
-                    </div>
-                  </div>
-                </>
               )}
             </div>
           </div>
@@ -426,28 +260,54 @@ const PRE_TRADE_ITEMS = [
   { id: 'htf', title: 'Higher Timeframe Narrative Aligned', detail: 'Daily / 4H bias, external liquidity draw, and market structure (BOS/CHoCH) verified.' },
   { id: 'poi', title: 'High-Probability POI Marked', detail: 'Entry situated at an unmitigated Order Block, Fair Value Gap (FVG), or Discount/Premium array.' },
   { id: 'news', title: 'Macro & News Calendar Checked', detail: 'Verified no red-folder high-impact event (CPI, NFP, FOMC) within 30 minutes of execution.' },
-  { id: 'session', title: 'Killzone Window Active', detail: 'Trade falls inside London Open (08:00–11:00 UTC) or NY Overlap (13:00–16:00 UTC).' },
+  { id: 'session', title: 'Session Window Active', detail: 'Trade falls inside London Open (08:00–11:00 UTC) or NY Overlap (13:00–16:00 UTC).' },
   { id: 'sizing', title: 'Position Size & Hard SL Set', detail: 'Risk capped at 0.5%–1.0% max equity with minimum 1:2 Risk-to-Reward ratio.' },
   { id: 'mindset', title: 'Emotional Discipline Confirmed', detail: 'No revenge trading, FOMO, or exceeding daily max loss limit.' },
 ]
 
-const JOURNAL_TEMPLATE_CSV = `Date,Pair,Session,Direction,HTF_Bias,Setup_Type,Entry,Stop_Loss,Take_Profit,Risk_Pct,Result_R,Notes
-2026-11-30,EURUSD,NY Open,Long,Bullish,4H FVG + 15m CHoCH,1.0850,1.0830,1.0910,1.0%,+3.0R,Clean liquidity sweep prior to entry`
-
 export function TemplatesChecklists() {
   usePageTitle('Templates & Checklists')
   const [checked, setChecked] = useState({})
-  const [copied, setCopied] = useState(false)
+  const [downloading, setDownloading] = useState(false)
 
   const completedCount = PRE_TRADE_ITEMS.filter((item) => checked[item.id]).length
   const progressPct = Math.round((completedCount / PRE_TRADE_ITEMS.length) * 100)
 
   const toggleItem = (id) => setChecked((prev) => ({ ...prev, [id]: !prev[id] }))
 
-  const copyJournalTemplate = () => {
-    navigator.clipboard?.writeText(JOURNAL_TEMPLATE_CSV)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
+  const rawTemplateUrl = getStoragePublicUrl(
+    SUPABASE_EBOOKS_BUCKET_NAME,
+    'Templates/Journal_Template_Theorem.xlsx'
+  )
+  const journalDownloadUrl = rawTemplateUrl
+    ? `${rawTemplateUrl}?download=Journal_Template_Theorem.xlsx`
+    : 'https://eiyguasfnvowiqdhyqik.supabase.co/storage/v1/object/public/ebooks/Templates/Journal_Template_Theorem.xlsx?download=Journal_Template_Theorem.xlsx'
+
+  const handleDownloadJournal = async () => {
+    if (downloading) return
+    setDownloading(true)
+    try {
+      const res = await fetch(journalDownloadUrl)
+      if (!res.ok) throw new Error('Download failed')
+      const blob = await res.blob()
+      const blobUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = blobUrl
+      link.download = 'Journal_Template_Theorem.xlsx'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000)
+    } catch {
+      const link = document.createElement('a')
+      link.href = journalDownloadUrl
+      link.download = 'Journal_Template_Theorem.xlsx'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } finally {
+      setDownloading(false)
+    }
   }
 
   return (
@@ -547,24 +407,26 @@ export function TemplatesChecklists() {
           {/* Right Column: Journal Template & Prop Firm Rules */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-white/10 bg-[#121218] p-6 space-y-4">
-              <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">
-                Template
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="badge-signal text-[0.65rem] font-bold uppercase tracking-wider py-0.5 px-2">
+                  Excel Template (.XLSX)
+                </span>
+                <span className="text-[0.68rem] font-mono text-white/50">Free Download</span>
+              </div>
               <h3 className="font-display text-xl font-extrabold text-white">
-                Institutional Trade Journal (CSV)
+                Institutional Trade Journal
               </h3>
               <p className="text-xs text-white/70 leading-relaxed">
-                Copy our standardized journal header directly into Excel, Google Sheets, or Notion to track R-multiples, session edge, and setup performance.
+                Download our standardized Theorem Academy Excel workbook (<strong className="text-white">Journal_Template_Theorem.xlsx</strong>) to track R-multiples, session performance, risk sizing, and post-trade notes.
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/70 p-3 text-[0.68rem] font-mono text-white/80">
-                {JOURNAL_TEMPLATE_CSV}
-              </pre>
               <button
                 type="button"
-                onClick={copyJournalTemplate}
-                className="btn-brand w-full py-2.5 text-xs font-bold uppercase tracking-wider text-ink"
+                onClick={handleDownloadJournal}
+                disabled={downloading}
+                className="btn-brand shimmer-button flex w-full items-center justify-center gap-2 py-3 text-xs font-extrabold uppercase tracking-wider text-ink shadow-md disabled:opacity-60 cursor-pointer"
               >
-                {copied ? '✓ Copied CSV Template' : 'Copy CSV Header & Sample Row'}
+                <span>⬇</span>
+                <span>{downloading ? 'Downloading Template…' : 'Download Journal Template (.XLSX)'}</span>
               </button>
             </div>
 

@@ -71,7 +71,7 @@ const TOOLKIT_LINKS = [
     to: '/calculators',
     icon: '🧮',
     title: 'Trading Calculators',
-    desc: 'Position sizing, lot calculator & R:R expectancy tools',
+    desc: 'Position sizing & lot size calculator for Forex, Gold & Indices',
   },
   {
     to: '/templates',
@@ -536,7 +536,8 @@ export function Footer() {
         <div className="col-span-4 sm:col-span-8 lg:col-span-3">
           <FooterColumn title="Contact">
             <li><a href={`mailto:${site.email}`} className="hover:text-signal">{site.email}</a></li>
-            <li>{site.phone}</li>
+            <li>UAE: {site.phone}</li>
+            <li>India: {site.phoneIndia}</li>
             <li><a href={site.whatsappLink} className="hover:text-signal">WhatsApp {site.whatsapp}</a></li>
             <li className="pt-2 text-white/65"><span className="text-white">Training Floors</span><br />India & UAE</li>
           </FooterColumn>
@@ -544,15 +545,22 @@ export function Footer() {
       </div>
 
       <div className="wrap">
-        <div className="border-t border-white/15 py-8 text-xs text-white/65">
-          <p className="max-w-[60rem] leading-relaxed">
-            Trading forex, crypto, equities, indices and commodities carries a high risk of losing money. Our programs are education, not financial or investment advice, and past performance does not guarantee future results.
+        <div className="border-t border-white/15 py-8 text-xs text-white/65 space-y-4">
+          <div className="space-y-1 text-white/80">
+            <p className="font-bold text-white">© {new Date().getFullYear()} Theorem LLC. All Rights Reserved.</p>
+            <p className="text-[0.72rem] text-white/65">
+              Operated by Theorem LLC, registered and licensed under Sharjah Media City (SHAMS), Sharjah, United Arab Emirates, alongside our training operations in Vasai West, Mumbai, India.
+            </p>
+          </div>
+          <p className="max-w-[64rem] text-[0.72rem] leading-relaxed text-white/60">
+            <strong className="text-white/80">Risk &amp; Educational Disclaimer:</strong> Theorem Academy (theoremacademy.com) is an educational platform operated by Theorem LLC. All courses, e-books, calculators, workshops, and market commentary are provided strictly for educational and informational purposes only and do not constitute financial, investment, legal, or tax advice. Theorem LLC is not a licensed financial advisor, broker-dealer, or portfolio manager regulated by the UAE Securities and Commodities Authority (SCA), DFSA, FSRA, or SEBI. Trading Forex, Cryptocurrencies, Equities, Indices, and Commodities carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results.
           </p>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} {site.name}</p>
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <li><Link to="/terms" className="text-white/80 hover:text-white">User Agreement & Terms</Link></li>
-              <li><Link to="/privacy" className="text-white/80 hover:text-white">Privacy Policy (DPDP Act)</Link></li>
+          <div className="pt-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <li><Link to="/terms" className="text-white/80 hover:text-signal">Terms &amp; Conditions</Link></li>
+              <li><Link to="/privacy-policy" className="text-white/80 hover:text-signal">Privacy Policy</Link></li>
+              <li><Link to="/refund-policy" className="text-white/80 hover:text-signal">Refund &amp; Cancellation Policy</Link></li>
+              <li><Link to="/risk-disclaimer" className="text-white/80 hover:text-signal">Risk Disclaimer</Link></li>
               <li>
                 <button
                   type="button"

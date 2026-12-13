@@ -93,7 +93,7 @@ export function ImageBlock({ src, alt = '', ratio = '3/2', caption, shotNote, in
     <figure ref={ref} className={className}>
       <div className="reveal panel relative overflow-hidden bg-[#16161d] border border-white/10" style={{ aspectRatio: ratio }}>
         {src ? (
-          <img src={src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
+          <img src={src} alt={alt} className="h-full w-full object-cover" loading="lazy" decoding="async" />
         ) : initials || alt ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-5 bg-gradient-to-b from-[#181822] to-[#0f0f14] text-center" role="img" aria-label={alt || shotNote || caption}>
             <div className="size-20 sm:size-24 rounded-2xl bg-signal/15 border border-signal/30 text-signal font-display font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-lg shadow-signal/5">

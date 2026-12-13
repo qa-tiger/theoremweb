@@ -550,3 +550,66 @@ export async function submitJobApplication({ job, name, email, phone, cvLink, me
 
   return { success: true }
 }
+
+// ---------- B2B Partnership Inquiries ----------
+
+export async function submitPartnershipInquiry({
+  fullName,
+  workEmail,
+  companyName,
+  cityRegion,
+  orgType,
+  preferredModel,
+}) {
+  const cleanEmail = (workEmail || '').trim().toLowerCase()
+  const cleanName = (fullName || '').trim()
+  const cleanCompany = (companyName || '').trim()
+  const cleanCity = (cityRegion || '').trim()
+
+  const payload = {
+    full_name: cleanName,
+    work_email: cleanEmail,
+    company_name: cleanCompany,
+    city_region: cleanCity,
+    organization_type: orgType || 'Other',
+    preferred_model: preferredModel || 'Custom Enterprise',
+    status: 'New',
+  }
+
+  let savedToTable = false
+  if (isSupabaseConfigured() && supabase) {
+    try {
+      const { error } = await supabase.from('partnership_inquiries').insert(payload)
+      if (!error) {
+        savedToTable = true
+      } else {
+        console.warn('Supabase partnership_inquiries insert warning:', error.message)
+      }
+    } catch (err) {
+      console.warn('Supabase partnership_inquiries exception:', err)
+    }
+  }
+
+  // Also log to public.leads & localStorage cache so Admin CRM never misses an inquiry
+  try {
+    await recordLead({
+      name: cleanName,
+      email: cleanEmail,
+      source: 'B2B Partnership Inquiry',
+      stage: 'New Inquiry',
+      city: cleanCity,
+      programName: `${orgType} • ${preferredModel}`,
+      noteText: [
+        `B2B Partnership Inquiry`,
+        `Company / Institution: ${cleanCompany}`,
+        `Organization Type: ${orgType}`,
+        `Preferred Model: ${preferredModel}`,
+        `City / Region: ${cleanCity}`,
+      ].join('\n'),
+    })
+  } catch (err) {
+    console.warn('Partnership lead fallback warning:', err)
+  }
+
+  return { success: true, savedToTable }
+}

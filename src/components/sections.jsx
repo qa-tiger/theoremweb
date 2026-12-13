@@ -497,31 +497,20 @@ export function MarketPhilosophy() {
 export function Story() {
   return (
     <Section tight title="From your first chart to a plan of your own." intro="Most students arrive having watched fragmented videos online without a structured framework. Weeks later, they complete the course with a rigorous written methodology, verifiable case studies, and clear execution discipline.">
-      <div className="grid-12 gap-y-6 sm:gap-y-8 items-center">
-        <ImageBlock
-          ratio="4/3"
-          src="/campus/live-mentor-classroom.jpeg"
-          alt="Classroom mentor session at Theorem Academy"
-          caption="Live Classroom Session — Theorem Academy"
-          className="col-span-4 sm:col-span-8 lg:col-span-7"
-        />
-        <div className="col-span-4 sm:col-span-6 lg:col-span-5 lg:col-start-8 space-y-4">
-          <div className="card-rich p-4.5 sm:p-5">
-            <h3 className="font-display text-lg sm:text-xl font-extrabold text-white">A typical week in Forex Basic</h3>
-            <ul className="mt-3 space-y-2 text-xs sm:text-sm">
-              {[
-                ['Classroom / Live Online', 'Two live mentor-led sessions with live chart analysis.'],
-                ['Simulation Lab', 'One structured practice session on demo execution and position sizing.'],
-                ['Weekly Assignment Review', '1-on-1 mentor review of the assignments and case studies logged in your journal.'],
-              ].map(([tag, d]) => (
-                <li key={tag} className="border-b border-white/10 pb-2 last:border-b-0 last:pb-0">
-                  <span className="font-bold text-white block">{tag}</span>
-                  <span className="text-white/70">{d}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="card-rich p-6 sm:p-8">
+        <h3 className="font-display text-lg sm:text-xl font-extrabold text-white">A typical week in Forex Basic</h3>
+        <ul className="mt-5 grid gap-5 sm:grid-cols-3 text-xs sm:text-sm">
+          {[
+            ['Classroom / Live Online', 'Two live mentor-led sessions with live chart analysis.'],
+            ['Simulation Lab', 'One structured practice session on demo execution and position sizing.'],
+            ['Weekly Assignment Review', '1-on-1 mentor review of the assignments and case studies logged in your journal.'],
+          ].map(([tag, d]) => (
+            <li key={tag} className="rounded-xl border border-white/10 bg-black/30 p-4">
+              <span className="font-bold text-white block">{tag}</span>
+              <span className="mt-1.5 block text-white/70 leading-relaxed">{d}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   )
@@ -538,7 +527,7 @@ export function Experience() {
       <div className="grid-12 gap-y-6 sm:gap-y-8">
         <ImageBlock
           ratio="4/3"
-          src="/campus/terminal-lab.jpeg"
+          src="/campus/terminal-lab.webp"
           alt="Multi-monitor terminal workstations"
           caption="Terminal Workstation Lab & Multi-Monitor Stations"
           className="col-span-4 sm:col-span-8 lg:col-span-7"
@@ -546,7 +535,7 @@ export function Experience() {
         <div className="col-span-4 sm:col-span-8 lg:col-span-5 flex flex-col gap-6">
           <ImageBlock
             ratio="4/3"
-            src="/campus/classroom-desks.jpeg"
+            src="/campus/classroom-desks.webp"
             alt="Classroom seating and seminar desks"
             caption="Student Seminar & Practice Space"
             className="w-full"

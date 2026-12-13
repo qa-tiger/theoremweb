@@ -19,6 +19,8 @@ const Mentors = lazy(() => import('./pages/Mentors'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
+const RefundPolicy = lazy(() => import('./pages/LegalPolicies').then((m) => ({ default: m.RefundPolicy })))
+const RiskDisclaimer = lazy(() => import('./pages/LegalPolicies').then((m) => ({ default: m.RiskDisclaimer })))
 const Login = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Login })))
 const Register = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Register })))
 const ForgotPassword = lazy(() => import('./pages/Auth').then((m) => ({ default: m.ForgotPassword })))
@@ -84,8 +86,11 @@ export default function App() {
               <Route path="mentors" element={<Mentors />} />
               <Route path="contact" element={<Contact />} />
               <Route path="privacy" element={<Privacy />} />
+              <Route path="privacy-policy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
               <Route path="user-agreement" element={<Terms />} />
+              <Route path="refund-policy" element={<RefundPolicy />} />
+              <Route path="risk-disclaimer" element={<RiskDisclaimer />} />
               <Route path="login" element={<Login />} />
               <Route path="register" element={<Register />} />
               <Route path="forgot-password" element={<ForgotPassword />} />

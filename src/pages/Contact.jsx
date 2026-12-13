@@ -164,6 +164,13 @@ export default function Contact() {
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-white/70">{l.address}</p>
                 <p className="mt-2 text-[0.7rem] font-semibold text-white/50">{l.hours}</p>
+                {l.phone && (
+                  <p className="mt-2 text-xs font-bold text-signal">
+                    <a href={`tel:${l.phone.replace(/\s+/g, '')}`} className="hover:underline">
+                      {l.phone}
+                    </a>
+                  </p>
+                )}
               </div>
             )
           })}
@@ -186,7 +193,10 @@ export default function Contact() {
                 </div>
                 <div className="border-b border-white/10 pb-3">
                   <dt className="text-xs font-bold text-white/60 uppercase tracking-wider">Phone Support</dt>
-                  <dd className="mt-0.5 font-semibold text-white">{site.phone}</dd>
+                  <dd className="mt-0.5 font-semibold text-white space-y-0.5">
+                    <div>UAE: <a href={`tel:${site.phone.replace(/\s+/g, '')}`} className="hover:text-signal">{site.phone}</a></div>
+                    <div>India: <a href={`tel:${site.phoneIndia.replace(/\s+/g, '')}`} className="hover:text-signal">{site.phoneIndia}</a></div>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-bold text-white/60 uppercase tracking-wider">Admissions Email</dt>

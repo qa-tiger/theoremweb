@@ -152,6 +152,11 @@ export default function Technology() {
 
   return (
     <>
+      <SEO
+        title="Free Trading E-Books, Finance Guides & Prop Firm Strategy PDFs"
+        description="Download free institutional trading e-books, prop firm challenge strategy playbooks, risk management workbooks, and market structure study guides."
+        keywords="free trading ebooks, prop firm strategy pdf, finance study guides, forex risk management workbook, smart money concepts pdf, trade journal guide"
+      />
       <PageHeader
         back={{ to: '/', label: 'Home' }}
         title="Free E-Books & Study Resources"

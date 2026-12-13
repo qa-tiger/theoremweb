@@ -122,9 +122,9 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Institutional Financial Trading Academy | Dubai & Mumbai"
-        description="Theorem Academy is the premier institutional financial trading academy with real trading floors in Dubai and Mumbai. Learn institutional order flow, smart money concepts, prop firm challenge prep, forex, crypto, and equities."
-        keywords="institutional trading academy, forex trading course dubai, trading courses mumbai, smart money concepts, prop firm prep, crypto trading course, stock market academy, order flow trading, theorem academy"
+        title="Trading Courses, Finance & Prop Firm Strategy Academy | Dubai & Mumbai"
+        description="Learn institutional Forex, Crypto, Equities, Indices & Commodities trading, finance fundamentals, and proven prop firm challenge strategies. In-person trading floors in UAE & Mumbai plus live online cohorts."
+        keywords="trading course, finance course, prop firm strategy, funded account challenge strategy, best trading academy dubai, forex trading course uae, stock market classes mumbai, smart money concepts, order flow trading, crypto trading course, commodities trading, theorem academy"
       />
       {/* 1. Executive Hero with Campus Showcase */}
       <Hero />

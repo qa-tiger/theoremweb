@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { site } from '../config/site'
 
-const DEFAULT_TITLE = 'Theorem Academy | Institutional Financial Trading Academy'
+const DEFAULT_TITLE = 'Theorem Academy | Trading Courses, Finance & Prop Firm Strategy'
 const DEFAULT_DESC =
-  'Premier institutional financial trading academy. Master Forex, Crypto, Equities, Indices, and Commodities with physical trading floors in Dubai and Mumbai, plus live online cohorts. Prepare for prop firm funded trading.'
+  'Master Forex, Crypto, Equities, Indices, Commodities, and prop firm funded trading strategies with physical trading floors in UAE & Mumbai plus live online cohorts.'
 const DEFAULT_KEYWORDS =
-  'institutional trading academy, forex trading course dubai, trading courses mumbai, smart money concepts, prop firm challenge training, crypto trading course, stock market academy, order flow trading, theorem academy'
+  'trading course, finance course, prop firm strategy, funded trader training, forex trading course dubai, stock market classes mumbai, smart money concepts, order flow trading, crypto trading course, theorem academy'
 const SITE_URL = 'https://theoremacademy.com'
 const DEFAULT_IMAGE = `${SITE_URL}/logo-theorem.png`
 

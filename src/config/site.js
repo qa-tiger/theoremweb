@@ -4,12 +4,13 @@
 export const site = {
   name: 'Theorem Academy',
   description: 'Premier financial education academy with in-person training floors and live interactive global cohorts.',
-  email: 'admissions@theoremacademy.com',
+  email: 'learn@theoremacademy.com',
   careersEmail: 'careers@theoremacademy.com',
   domain: 'https://theoremacademy.com',
-  phone: '+971 4 240 8899',
-  whatsapp: '+971 58 500 8921',
-  whatsappLink: 'https://wa.me/971585008921',
+  phone: '+971 58 584 1567',
+  phoneIndia: '0788 823 3980',
+  whatsapp: '+971 58 584 1567',
+  whatsappLink: 'https://wa.me/971585841567',
   social: [
     { label: 'Instagram', href: '#' }, // placeholder links
     { label: 'YouTube', href: '#' },
@@ -23,12 +24,14 @@ export const locations = [
     label: 'Training Floor (UAE)',
     address: 'Sharjah Media city, Sharjah UAE',
     hours: 'Saturday to Thursday, 10:00 to 19:00 GST',
+    phone: '+971 58 584 1567',
   },
   {
     id: 'training-floor-2',
     label: 'Training Floor (India)',
     address: '3rd Floor, Ambika Niwas, behind Tungareshwar Sweets, Gurunanak nagar, Vishal Nagar, Vasai West, Vasai-Virar, Maharashtra 401202',
     hours: 'Monday to Saturday, 10:00 to 19:00',
+    phone: '0788 823 3980',
   },
   {
     id: 'online',
